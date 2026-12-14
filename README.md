@@ -1,5 +1,9 @@
 # cw2daw
 
+[![CI](https://github.com/jenlun/cw2daw/actions/workflows/ci.yml/badge.svg)](https://github.com/jenlun/cw2daw/actions/workflows/ci.yml)
+[![Release](https://github.com/jenlun/cw2daw/actions/workflows/release.yml/badge.svg)](https://github.com/jenlun/cw2daw/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/jenlun/cw2daw)](https://github.com/jenlun/cw2daw/releases/latest)
+
 Rescue old Cakewalk projects. `cw2daw` converts Cakewalk `.wrk` project files and `.bun`
 bundles (Cakewalk for Windows and Cakewalk Pro Audio up to version 9, the 1990s) into formats
 that today's music software opens:
