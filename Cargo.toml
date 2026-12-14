@@ -1,0 +1,19 @@
+[package]
+name = "cw2daw"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Convert old Cakewalk projects (.wrk, .bun) to DAWproject and Standard MIDI Files"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/jenlun/cw2daw"
+keywords = ["cakewalk", "dawproject", "midi", "audio", "converter"]
+categories = ["command-line-utilities", "multimedia::audio", "parser-implementations"]
+exclude = ["/references", "/converted"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+encoding_rs = "0.8.44"
+rubato = "5.1.1"
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
