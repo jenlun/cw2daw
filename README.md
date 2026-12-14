@@ -153,6 +153,10 @@ warnings per file, and the `project.xml` inside a `.dawproject` can be checked w
 - [DAWproject](https://github.com/bitwig/dawproject) by Bitwig and PreSonus. The schemas in
   `schema/` are from that repository (MIT license).
 
+## Support
+
+If cw2daw rescued your old songs, you can [buy me a coffee](https://buymeacoffee.com/jenlun).
+
 ## License
 
 Licensed under either of [Apache License 2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your
