@@ -19,12 +19,11 @@ hundreds of projects in seconds.
 
 Get `cw2daw-<version>-macos-universal.tar.gz` from the
 [latest release](https://github.com/jenlun/cw2daw/releases/latest). It runs on Apple Silicon and
-Intel Macs.
+Intel Macs, and is signed and notarized by Apple.
 
 ```sh
 tar -xzf cw2daw-*-macos-universal.tar.gz
 cd cw2daw-*-macos-universal
-xattr -d com.apple.quarantine cw2daw   # not notarized by Apple; otherwise macOS blocks it
 sudo cp cw2daw /usr/local/bin/         # optional: put it on your PATH
 ```
 
@@ -166,8 +165,13 @@ warnings per file, and the `project.xml` inside a `.dawproject` can be checked w
 3. Commit, then `git tag vX.Y.Z && git push origin main vX.Y.Z`.
 
 The [release workflow](.github/workflows/release.yml) checks that the tag matches `Cargo.toml`,
-runs the tests, builds a universal macOS binary (ad-hoc signed) and publishes the release with
-a `SHA256SUMS.txt`.
+runs the tests, builds a universal macOS binary, signs it with a Developer ID (hardened runtime),
+notarizes it with Apple and publishes the release with a `SHA256SUMS.txt`.
+
+Signing needs five repository secrets (`MACOS_CERT_P12`, `MACOS_CERT_PASSWORD`, `APPLE_ID`,
+`APPLE_APP_PASSWORD`, `APPLE_TEAM_ID`). [`scripts/setup-notarization.sh`](scripts/setup-notarization.sh)
+sets them interactively. Without them, for example in a fork, the workflow still publishes an
+ad-hoc signed binary.
 
 ## Acknowledgements
 
