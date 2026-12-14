@@ -15,15 +15,28 @@ hundreds of projects in seconds.
 
 ## Install
 
+### macOS: download
+
+Get `cw2daw-<version>-macos-universal.tar.gz` from the
+[latest release](https://github.com/jenlun/cw2daw/releases/latest). It runs on Apple Silicon and
+Intel Macs.
+
+```sh
+tar -xzf cw2daw-*-macos-universal.tar.gz
+cd cw2daw-*-macos-universal
+xattr -d com.apple.quarantine cw2daw   # not notarized by Apple; otherwise macOS blocks it
+sudo cp cw2daw /usr/local/bin/         # optional: put it on your PATH
+```
+
+### From source (any platform)
+
 You need Rust 1.89 or newer ([rustup.rs](https://rustup.rs)).
 
 ```sh
-git clone https://github.com/jenlun/cw2daw
-cd cw2daw
-cargo install --path .
+cargo install --git https://github.com/jenlun/cw2daw
 ```
 
-This puts `cw2daw` on your PATH. Or use `cargo build --release` and run `./target/release/cw2daw`.
+Or clone the repository and run `cargo build --release`; the binary is `target/release/cw2daw`.
 
 > **macOS with Homebrew's `rustup`:** Homebrew doesn't put `cargo` on the PATH. Add
 > `export PATH="$(brew --prefix rustup)/bin:$PATH"` to `~/.zshrc`.
@@ -145,6 +158,16 @@ When changing the reader, check it against real projects: `cw2daw inspect --brie
 warnings per file, and the `project.xml` inside a `.dawproject` can be checked with
 `xmllint --noout --schema schema/Project.xsd project.xml`. Findings about the format belong in
 [`docs/FORMAT.md`](docs/FORMAT.md).
+
+### Releasing
+
+1. Bump `version` in `Cargo.toml` and run `cargo build` (updates `Cargo.lock`).
+2. Optionally write `.github/release-notes/vX.Y.Z.md`; otherwise GitHub generates notes.
+3. Commit, then `git tag vX.Y.Z && git push origin main vX.Y.Z`.
+
+The [release workflow](.github/workflows/release.yml) checks that the tag matches `Cargo.toml`,
+runs the tests, builds a universal macOS binary (ad-hoc signed) and publishes the release with
+a `SHA256SUMS.txt`.
 
 ## Acknowledgements
 
